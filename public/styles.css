@@ -10,6 +10,11 @@ body {
     display: flex;
     flex-direction: column;
     gap: 2rem;
+    min-height: 100vh;
+}
+
+main {
+    flex-grow: 1;
 }
 
 .container {
@@ -46,13 +51,18 @@ nav > ul a {
 
 table {
     width: 100%;
-    border-collapse: collapse;
-    border-radius: 10px;
+    border-collapse: separate;
+    border-radius: 12px;
+    border: 1px solid rgb(150, 150, 150);
+    overflow: hidden;
+    border-spacing: 0;
 }
 table td,
 table th {
     padding: 0.6rem;
-    border: 1px solid rgb(145, 145, 145);
+}
+table tbody td {
+    border-top: 1px solid rgb(150, 150, 150);
 }
 table .table-actions {
     display: flex;
