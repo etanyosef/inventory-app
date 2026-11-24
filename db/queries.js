@@ -92,6 +92,11 @@ async function getBrands() {
     return rows;
 }
 
+async function getBrandByName(name) {
+    const { rows } = await pool.query('SELECT * FROM brands WHERE name = ($1)', [name]);
+    return rows;
+}
+
 async function getBrand(id) {
     const { rows } = await pool.query('SELECT * FROM brands WHERE brand_id = ($1)', [id]);
     return rows;
