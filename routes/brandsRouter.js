@@ -8,5 +8,6 @@ brandsRouter.post('/new', brandsController.brandNewPost);
 brandsRouter.get('/edit/:id', brandsController.brandEditGet);
 brandsRouter.post('/edit/:id', brandsController.brandEditPost);
 brandsRouter.post('/delete/:id', brandsController.brandDeletePost);
+brandsRouter.get('/:brand', brandsController.brandBikesGet);
 
 module.exports = brandsRouter;
