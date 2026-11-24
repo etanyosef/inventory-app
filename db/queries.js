@@ -102,6 +102,30 @@ async function getBrand(id) {
     return rows;
 }
 
+async function getBikesByBrand(brand) {
+    const SQL = `
+        SELECT 
+            b.bike_id,
+            b.model_name,
+            b.model_year,
+            b.color,
+            brands.name AS brand,
+            cat.name AS category,
+            status.name AS status
+        FROM bikes AS b
+        JOIN brands
+        ON b.brand_id = brands.brand_id
+        JOIN category AS cat
+        ON b.category_id = cat.category_id
+        JOIN status
+        ON b.status_id = status.status_id
+        WHERE brands.name = ($1)
+        ORDER BY model_year DESC
+    `;
+    const { rows } = await pool.query(SQL, [brand]);
+    return rows;
+}
+
 async function createNewBrand(name, description, origin) {
     await pool.query(
         'INSERT INTO brands (name, description, origin) VALUES ($1, $2, $3)',
