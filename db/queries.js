@@ -36,6 +36,30 @@ async function getBike(id) {
     return rows;
 }
 
+async function searchBikes(search) {
+    const SQL = `
+        SELECT 
+            b.bike_id,
+            b.model_name,
+            b.model_year,
+            b.color,
+            brands.name AS brand,
+            cat.name AS category,
+            status.name AS status
+        FROM bikes AS b
+        JOIN brands
+        ON b.brand_id = brands.brand_id
+        JOIN category AS cat
+        ON b.category_id = cat.category_id
+        JOIN status
+        ON b.status_id = status.status_id
+        WHERE b.model_name ILIKE ($1) OR brands.name ILIKE ($1)
+        ORDER BY model_year DESC
+    `;
+    const { rows } = await pool.query(SQL, ['%' + search + '%']);
+    return rows;
+}
+
 async function createNewBike(model_name, model_year, color, brand_id, category_id, status_id) {
     const SQL = `
         INSERT INTO bikes (model_name, model_year, color, brand_id, category_id, status_id)
