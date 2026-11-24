@@ -58,3 +58,23 @@ exports.deleteBikePost = async (req, res) => {
     await db.deleteBike(id);
     res.redirect('/');
 }
+
+exports.searchGet = async (req, res) => {
+    const { bike } = req.query;
+    const bikes = await db.searchBikes(bike);
+
+    if (!bikes[0]) {
+        return res.render('index', {
+            title: 'Search Result',
+            errorMsg: 'No bike(s) found.',
+            linkText: 'Add bike',
+            linkBack: '/bikes/new',
+            bikes: []
+        });
+    }
+
+    res.render('index', {
+        title: 'Search Result',
+        bikes
+    });
+}
