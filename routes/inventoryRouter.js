@@ -9,4 +9,7 @@ inventoryRouter.get('/bike/edit/:id', inventoryController.editBikeGet);
 inventoryRouter.post('/bike/edit/:id', inventoryController.editBikePost);
 inventoryRouter.post('/bike/delete/:id', inventoryController.deleteBikePost);
 
+// search
+inventoryRouter.get('/search', inventoryController.searchGet);
+
 module.exports = inventoryRouter;
