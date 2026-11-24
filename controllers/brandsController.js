@@ -53,3 +53,26 @@ exports.brandDeletePost = async (req, res) => {
     await db.deleteBrand(id);
     res.redirect('/brand');
 }
+
+exports.brandBikesGet = async (req, res) => {
+    const { brand } = req.params;
+
+    // check if the brand exists
+    // if not return 404
+    const brandExist = await db.getBrandByName(brand);
+    if (brandExist.length <= 0) {
+        return res.status(404).render('404', {
+            title: `${brand}`,
+            errorMsg: 'This brand does not exist.',
+            linkText: 'Add Brand',
+            linkBack: '/brand',
+        });
+    }
+    // if it exist get bikes from brand
+    const bikes = await db.getBikesByBrand(brand);
+
+    res.render('brands/bikes', {
+        title: `${brand} Bikes`,
+        bikes
+    });
+}
