@@ -86,6 +86,7 @@ exports.brandBikesGet = async (req, res) => {
 
     res.render('brands/bikes', {
         title: `${brand} Bikes`,
-        bikes
+        bikes,
+        brand: brandExist[0],
     });
 }
