@@ -1,4 +1,4 @@
-const db = require('../db/queries/inventoryQueries');
+const db = require('../db/queries');
 
 exports.inventoryGet = async (req, res) => {
     const bikes = await db.getAllBikes();
@@ -33,7 +33,7 @@ exports.editBikeGet = async (req, res) => {
     const bike = await db.getBike(id);
     const brands = await db.getBrands();
     const category = await db.getCategories();
-    const status = await db.getStatus();
+    const status = await db.getAllStatus();
 
     console.log(bike[0])
 
