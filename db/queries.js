@@ -126,6 +126,17 @@ async function getBikesByBrand(brand) {
     return rows;
 }
 
+async function countBikesByBrandId(id) {
+    const SQL = `
+        SELECT 
+            COUNT(bikes.bike_id) 
+        FROM bikes
+        WHERE bikes.brand_id = ($1)
+    `;
+    const { rows } = await pool.query(SQL, [id]);
+    return rows;
+}
+
 async function createNewBrand(name, description, origin) {
     await pool.query(
         'INSERT INTO brands (name, description, origin) VALUES ($1, $2, $3)',
@@ -217,6 +228,7 @@ module.exports = {
     getBrandByName,
     getBrand,
     getBikesByBrand,
+    countBikesByBrandId,
     createNewBrand,
     updateBrand,
     deleteBrand,
