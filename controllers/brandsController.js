@@ -50,6 +50,19 @@ exports.brandEditPost = async (req, res) => {
 
 exports.brandDeletePost = async (req, res) => {
     const { id } = req.params;
+    const count = await db.countBikesByBrandId(id);
+
+    console.log(count)
+
+    if (count[0].count > 0) {
+        const brands = await db.getBrands();
+        return res.render('brands', {
+            title: 'Brands',
+            errorMsg: 'This brand currently has bikes. Please remove the bikes first.',
+            brands
+        });
+    }
+
     await db.deleteBrand(id);
     res.redirect('/brand');
 }
