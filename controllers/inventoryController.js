@@ -47,8 +47,29 @@ exports.newBikeGet = async (req, res) => {
     });
 }
 
-exports.newBikePost = async (req, res) => {
-    const { model_name, model_year, color, brand_id, category_id, status_id } = req.body;
+exports.newBikePost = [
+    validateBike,
+    async (req, res) => {
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const brands = await db.getBrands();
+            const category = await db.getCategories();
+            const status = await db.getAllStatus();
+
+            console.log(errors)
+
+            return res.status(400).render('bikes/new', {
+                title: 'Add Bike',
+                brands,
+                category,
+                status,
+                errors: errors.array(),
+            });
+        }
+
+        const { 
+            model_name, model_year, color, brand_id, category_id, status_id 
+        } = matchedData(req);
     await db.createNewBike(model_name, model_year, color, brand_id, category_id, status_id);
     res.redirect('/');
 }
