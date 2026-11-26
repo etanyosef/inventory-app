@@ -1,4 +1,29 @@
 const db = require('../db/queries');
+const { body, params, validationResult, matchedData } = require('express-validator');
+
+const modelNameLengthErr = 'must be between 2 and 50 characters.';
+const colorLengthErr = 'must be between 2 and 20 characters.';
+
+const validateBike = [
+    body('model_name').trim()
+        .isLength({ min: 2, max: 50 }).withMessage(`Model name ${modelNameLengthErr}`)
+        .escape(),
+    body('model_year').trim()
+        .isInt({ min: 4, max: 4}).withMessage('Must be a valid year.')
+        .escape(),
+    body('color').trim()
+        .isAlpha().withMessage(`Color ${colorLengthErr}`)
+        .escape(),
+    body('brand_id').trim()
+        .isInt({ min: 1 }).withMessage('Must be a valid brand.')
+        .escape(),
+    body('category_id').trim()
+        .isInt({ min: 1 }).withMessage('Must be a valid category.')
+        .escape(),
+    body('status_id').trim()
+        .isInt({ min: 1 }).withMessage('Must be a valid status.')
+        .escape(),
+];
 
 exports.inventoryGet = async (req, res) => {
     const bikes = await db.getAllBikes();
