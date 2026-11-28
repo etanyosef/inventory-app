@@ -6,15 +6,18 @@
 </div>
 
 <% if (categories.length > 0) { %>
-    <div>
+    <div class="card-container">
         <% categories.forEach(cat => { %>
-            <div>
-                <h2><%= cat.name %></h2>
-                <p><%= cat.description %></p>
-                <div>
-                    <a href="/category/edit/<%= cat.category_id %>">Edit</a>
+            <div class="card">
+                <span>
+                    <h2><%= cat.name %></h2>
+                    <p><%= cat.description %></p>
+                </span>
+                <div class="card-actions">
+                    <a href="/category/edit/<%= cat.category_id %>" class="card-btn">Edit</a>
                     <form action="/category/delete/<%= cat.category_id %>" method="post">
                         <button 
+                            class="card-btn"
                             type="submit"
                             onclick="return confirm('Delete category <%= cat.name %>?');"
                         >Delete</button>
