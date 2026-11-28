@@ -94,7 +94,28 @@ exports.editBikeGet = async (req, res) => {
 
 exports.editBikePost = async (req, res) => {
     const { id } = req.params;
-    const { model_name, model_year, color, brand_id, category_id, status_id } = req.body;
+
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const bike = await db.getBike(id);
+            const brands = await db.getBrands();
+            const category = await db.getCategories();
+            const status = await db.getAllStatus();
+
+            return res.status(400).render('bikes/edit', {
+                title: 'Edit Bike',
+                bike: bike[0],
+                brands,
+                category,
+                status,
+                errors: errors.array(),
+                data: matchedData(req),
+            });
+        }
+
+        const { 
+            model_name, model_year, color, brand_id, category_id, status_id 
+        } = matchedData(req);
     await db.updateBike(id, model_name, model_year, color, brand_id, category_id, status_id);
     res.redirect('/');
 }
