@@ -56,7 +56,7 @@ exports.newBikePost = [
             const category = await db.getCategories();
             const status = await db.getAllStatus();
 
-            console.log(errors)
+            console.log(matchedData(req))
 
             return res.status(400).render('bikes/new', {
                 title: 'Add Bike',
@@ -74,6 +74,7 @@ exports.newBikePost = [
     await db.createNewBike(model_name, model_year, color, brand_id, category_id, status_id);
     res.redirect('/');
 }
+]
 
 exports.editBikeGet = async (req, res) => {
     const { id } = req.params;
@@ -85,7 +86,7 @@ exports.editBikeGet = async (req, res) => {
     console.log(bike[0])
 
     res.render('bikes/edit', {
-        title: 'Bike',
+        title: 'Edit Bike',
         bike: bike[0],
         brands,
         category,
