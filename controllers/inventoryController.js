@@ -9,7 +9,7 @@ const validateBike = [
         .isLength({ min: 2, max: 50 }).withMessage(`Model name ${modelNameLengthErr}`)
         .escape(),
     body('model_year').trim()
-        .isInt({ min: 4, max: 4}).withMessage('Must be a valid year.')
+        .isInt({ min: 1000, max: 9999}).withMessage('Must be a valid year.')
         .escape(),
     body('color').trim()
         .isAlpha().withMessage(`Color ${colorLengthErr}`)
