@@ -3,11 +3,11 @@
 <a href="/status/new">Add Status</a>
 
 <% if (statuses.length > 0) { %>
-   <div>
+   <div class="card-container">
         <% statuses.forEach(status => { %>
-            <div>
+            <div class="card">
                 <h2><%= status.name %></h2>
-                <div>
+                <div class="card-actions">
                     <a href="/status/edit/<%= status.status_id %>">Edit</a>
                     <form action="/status/delete/<%= status.status_id %>" method="post">
                         <button
