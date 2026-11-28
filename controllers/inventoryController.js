@@ -71,9 +71,9 @@ exports.newBikePost = [
         const { 
             model_name, model_year, color, brand_id, category_id, status_id 
         } = matchedData(req);
-    await db.createNewBike(model_name, model_year, color, brand_id, category_id, status_id);
-    res.redirect('/');
-}
+        await db.createNewBike(model_name, model_year, color, brand_id, category_id, status_id);
+        res.redirect('/');
+    }
 ]
 
 exports.editBikeGet = async (req, res) => {
@@ -97,7 +97,7 @@ exports.editBikeGet = async (req, res) => {
 exports.editBikePost = [
     validateBike,
     async (req, res) => {
-    const { id } = req.params;
+        const { id } = req.params;
 
         const errors = validationResult(req);
         if (!errors.isEmpty()) {
@@ -120,9 +120,9 @@ exports.editBikePost = [
         const { 
             model_name, model_year, color, brand_id, category_id, status_id 
         } = matchedData(req);
-    await db.updateBike(id, model_name, model_year, color, brand_id, category_id, status_id);
-    res.redirect('/');
-}
+        await db.updateBike(id, model_name, model_year, color, brand_id, category_id, status_id);
+        res.redirect('/');
+    }
 ]
 
 exports.deleteBikePost = async (req, res) => {
