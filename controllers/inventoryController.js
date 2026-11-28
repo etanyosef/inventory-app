@@ -64,6 +64,7 @@ exports.newBikePost = [
                 category,
                 status,
                 errors: errors.array(),
+                data: matchedData(req),
             });
         }
 
