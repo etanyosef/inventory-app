@@ -31,7 +31,12 @@
         <select name="category_id" id="">
             <option value="">Select</option>
             <% category.forEach(cat => { %>
-                <option value="<%= cat.category_id %>"><%= cat.name %></option>
+                <option 
+                    value="<%= cat.category_id %>"
+                    <% if (locals.data) { %>
+                        <%= data.category_id == cat.category_id ? "selected" : ''; %>
+                    <% } %>
+                ><%= cat.name %></option>
             <% }) %>
         </select>
     </label>
