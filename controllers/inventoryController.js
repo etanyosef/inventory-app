@@ -1,6 +1,7 @@
 const db = require('../db/queries');
 const { body, params, validationResult, matchedData } = require('express-validator');
 
+const alphaErr = 'must only container letters.';
 const modelNameLengthErr = 'must be between 2 and 50 characters.';
 const colorLengthErr = 'must be between 2 and 20 characters.';
 
@@ -12,16 +13,17 @@ const validateBike = [
         .isInt({ min: 1000, max: 9999}).withMessage('Must be a valid year.')
         .escape(),
     body('color').trim()
-        .isAlpha().withMessage(`Color ${colorLengthErr}`)
+        .isAlpha('en-US', { ignore: ' ' }).withMessage(`Color ${alphaErr}`)
+        .isLength({ min: 2, max: 20 }).withMessage(`Color ${colorLengthErr}`)
         .escape(),
     body('brand_id').trim()
-        .isInt({ min: 1 }).withMessage('Must be a valid brand.')
+        .isInt({ min: 1 }).withMessage('Please select a valid brand.')
         .escape(),
     body('category_id').trim()
-        .isInt({ min: 1 }).withMessage('Must be a valid category.')
+        .isInt({ min: 1 }).withMessage('Please select a valid category.')
         .escape(),
     body('status_id').trim()
-        .isInt({ min: 1 }).withMessage('Must be a valid status.')
+        .isInt({ min: 1 }).withMessage('Please select a valid status.')
         .escape(),
 ];
 
