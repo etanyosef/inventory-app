@@ -3,21 +3,25 @@
 <form action="/bike/edit/<%= bike.bike_id %>" method="post" class="main-form">
     <label>
         <span>Model</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'model_name' }) %>
         <input type="text" name="model_name" value="<%= bike.model_name %>">
     </label>
 
     <label>
         <span>Model Year</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'model_year' }) %>
         <input type="number" name="model_year" min="1800" value="<%= bike.model_year %>">
     </label>
 
     <label>
         <span>Color</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'color' }) %>
         <input type="text" name="color" value="<%= bike.color %>">
     </label>
 
     <label>
         <span>Brand</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'brand_id' }) %>
         <select name="brand_id">
             <option value="">Select</option>
             <% brands.forEach(brand => { %>
@@ -33,6 +37,7 @@
 
     <label>
         <span>Category</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'category_id' }) %>
         <select name="category_id">
             <option value="">Select</option>
             <% category.forEach(cat => { %>
@@ -48,18 +53,20 @@
 
     <fieldset>
         <legend>Status</legend>
-
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'status_id' }) %>
         <% status.forEach(sta => { %>
-            <input 
-                type="radio" 
-                id="<%= 'status-' + sta.status_id %>" 
-                name="status_id" 
-                value="<%= sta.status_id %>"
-                <% if (bike.status_id === sta.status_id) { %>
-                    checked
-                <% } %>
-            >
-            <label for="<%= 'status-' + sta.status_id %>"><%= sta.name %></label>
+            <span>
+                <input 
+                    type="radio" 
+                    id="<%= 'status-' + sta.status_id %>" 
+                    name="status_id" 
+                    value="<%= sta.status_id %>"
+                    <% if (bike.status_id === sta.status_id) { %>
+                        checked
+                    <% } %>
+                >
+                <label for="<%= 'status-' + sta.status_id %>"><%= sta.name %></label>
+            </span>
         <% }) %>
     </fieldset>
 
