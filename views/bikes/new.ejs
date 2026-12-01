@@ -1,23 +1,27 @@
 <%- include('../partials/header') %>
 
-<form action="/bikes/new" method="post">
+<form action="/bikes/new" method="post" class="main-form">
     <label>
         <span>Model</span>
-        <input type="text" name="model_name">
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'model_name' }) %>
+        <input type="text" name="model_name" value="<%= locals.data ? data.model_name : ''; %>">
     </label>
 
     <label>
         <span>Model Year</span>
-        <input type="number" name="model_year">
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'model_year' }) %>
+        <input type="number" name="model_year" value="<%= locals.data ? data.model_year : ''; %>">
     </label>
 
     <label>
         <span>Color</span>
-        <input type="text" name="color">
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'color' }) %>
+        <input type="text" name="color" value="<%= locals.data ? data.color : ''; %>">
     </label>
 
     <label>
         <span>Brand</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'brand_id' }) %>
         <select name="brand_id" id="">
             <option value="">Select</option>
             <% brands.forEach(brand => { %>
@@ -45,13 +49,15 @@
         <legend>Status</legend>
 
         <% status.forEach(sta => { %>
-            <input 
-                type="radio" 
-                id="<%= 'status-' + sta.status_id %>" 
-                name="status_id" 
-                value="<%= sta.status_id %>"
-            >
-            <label for="<%= 'status-' + sta.status_id %>"><%= sta.name %></label>
+            <span>
+                <input 
+                    type="radio" 
+                    id="<%= 'status-' + sta.status_id %>" 
+                    name="status_id" 
+                    value="<%= sta.status_id %>"
+                >
+                <label for="<%= 'status-' + sta.status_id %>"><%= sta.name %></label>
+            </span>
         <% }) %>
     </fieldset>
 
