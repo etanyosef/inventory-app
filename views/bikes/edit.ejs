@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 
-<form action="/bike/edit/<%= bike.bike_id %>" method="post">
+<form action="/bike/edit/<%= bike.bike_id %>" method="post" class="main-form">
     <label>
         <span>Model</span>
         <input type="text" name="model_name" value="<%= bike.model_name %>">
