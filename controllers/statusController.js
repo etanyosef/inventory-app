@@ -1,5 +1,14 @@
 const db = require('../db/queries');
 
+const { body, validationResult, matchedData } = require('express-validator');
+
+const validateStatus = [
+    body('name').trim()
+        .isAlpha('en-US', { ignore: ' ' }).withMessage('Status name must only contain letters.')
+        .isLength({ min: 2, max: 20 }).withMessage('Status name must be between 2 and 20 characters')
+        .escape(),
+];
+
 exports.statusGet = async (req, res) => {
     const statuses = await db.getAllStatus();
     res.render('status', {
@@ -41,9 +50,9 @@ exports.statusEditGet = async (req, res) => {
 
 exports.statusEditPost = async (req, res) => {
     const { id } = req.params;
-    const { name } = req.body;
+    const { status } = req.body;
 
-    await db.updateStatus(id, name);
+    await db.updateStatus(id, status);
     res.redirect('/status');
 }
 
