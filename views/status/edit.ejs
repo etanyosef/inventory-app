@@ -1,8 +1,9 @@
 <%- include('../partials/header') %>
 
-<form action="/status/edit/<%= status.status_id %>" method="post">
+<form action="/status/edit/<%= status.status_id %>" method="post" class="main-form">
     <label>
         <span>Status Name</span>
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'status' }) %>
         <input type="text" name="status" value="<%= status.name %>" />
     </label>
 
