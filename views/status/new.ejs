@@ -1,9 +1,10 @@
 <%- include('../partials/header') %>
 
-<form action="/status/new" method="post">
+<form action="/status/new" method="post" class="main-form">
     <label>
         <span>Status Name:</span>
-        <input type="text" name="status">
+        <%- include('../partials/validationErrors', { errors: locals.errors, path: 'status' }) %>
+        <input type="text" name="status" value="<%= locals.data ? data.status : ''; %>">
     </label>
     <button type="submit">Create</button>
 </form>
