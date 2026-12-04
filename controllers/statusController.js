@@ -48,13 +48,28 @@ exports.statusEditGet = async (req, res) => {
     });
 }
 
-exports.statusEditPost = async (req, res) => {
-    const { id } = req.params;
-    const { status } = req.body;
+exports.statusEditPost = [
+    validateStatus,
+    async (req, res) => {
+        const { id } = req.params;
 
-    await db.updateStatus(id, status);
-    res.redirect('/status');
-}
+        const errors = validationResult(req);
+        if (!errors.isEmpty()) {
+            const status = await db.getStatus(id);
+
+            return res.status(400).render('status/edit', {
+                title: 'Edit Status',
+                status: status[0],
+                errors: errors.array(),
+                data: matchedData(req),
+            })
+        }
+        
+        const { status } = matchedData(req);
+        await db.updateStatus(id, status);
+        res.redirect('/status');
+    }
+]
 
 exports.statusDeletePost = async (req, res) => {
     const { id } = req.params;
