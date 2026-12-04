@@ -3,7 +3,7 @@ const db = require('../db/queries');
 const { body, validationResult, matchedData } = require('express-validator');
 
 const validateStatus = [
-    body('name').trim()
+    body('status').trim()
         .isAlpha('en-US', { ignore: ' ' }).withMessage('Status name must only contain letters.')
         .isLength({ min: 2, max: 20 }).withMessage('Status name must be between 2 and 20 characters')
         .escape(),
