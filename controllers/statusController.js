@@ -23,11 +23,23 @@ exports.statusNewGet = (req, res) => {
     });
 }
 
-exports.statusNewPost = async (req, res) => {
-    const { status } = req.body;
-    await db.createNewStatus(status);
-    res.redirect('/status');
-}
+exports.statusNewPost = [
+    validateStatus,
+    async (req, res) => {
+        const errors = validationResult(req);
+        if(!errors.isEmpty()) {
+            return res.status(400).render('status/new', {
+                title: 'New Status',
+                errors: errors.array(),
+                data: matchedData(req),
+            })
+        }
+
+        const { status } = matchedData(req);
+        await db.createNewStatus(status);
+        res.redirect('/status');
+    }
+]
 
 exports.statusEditGet = async (req, res) => {
     const { id } = req.params;
