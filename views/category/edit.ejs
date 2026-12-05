@@ -1,6 +1,6 @@
 <%- include('../partials/header') %>
 
-<form action="/category/edit/<%= category.category_id %>" method="post">
+<form action="/category/edit/<%= category.category_id %>" method="post" class="main-form">
     <label>
         <span>Category Name</span>
         <input type="text" name="name" value="<%= category.name %>">
