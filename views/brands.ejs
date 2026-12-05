@@ -33,9 +33,10 @@ function formatToParagraph(text) {
                     </div>
                 </span>
                 <div class="card-actions">
-                    <a href="/brand/edit/<%= brand.brand_id %>">Edit</a>
+                    <a class="card-btn edit" href="/brand/edit/<%= brand.brand_id %>">Edit</a>
                     <form action="/brand/delete/<%= brand.brand_id %>" method="post">
                         <button 
+                            class="card-btn delete"
                             type="submit"
                             onclick="return confirm('Delete brand <%= brand.name %>?')"
                         >Delete</button>
