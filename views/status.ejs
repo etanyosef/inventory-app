@@ -8,9 +8,10 @@
             <div class="card">
                 <h2><%= status.name %></h2>
                 <div class="card-actions">
-                    <a href="/status/edit/<%= status.status_id %>">Edit</a>
+                    <a class="card-btn edit" href="/status/edit/<%= status.status_id %>">Edit</a>
                     <form action="/status/delete/<%= status.status_id %>" method="post">
                         <button
+                            class="card-btn delete"
                             type="submit"
                             onclick="return confirm('Delete status <%= status.name %>?');"
                         >Delete</button>
