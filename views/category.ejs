@@ -14,10 +14,10 @@
                     <p><%= cat.description %></p>
                 </span>
                 <div class="card-actions">
-                    <a href="/category/edit/<%= cat.category_id %>" class="card-btn">Edit</a>
+                    <a href="/category/edit/<%= cat.category_id %>" class="card-btn edit">Edit</a>
                     <form action="/category/delete/<%= cat.category_id %>" method="post">
                         <button 
-                            class="card-btn"
+                            class="card-btn delete"
                             type="submit"
                             onclick="return confirm('Delete category <%= cat.name %>?');"
                         >Delete</button>
