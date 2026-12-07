@@ -238,7 +238,7 @@ table .table-actions svg:hover {
     padding: 4px 0;
 }
 
-.no-bike {
+.empty-result {
     display: flex;
     flex-direction: column;
     flex-grow: 1;

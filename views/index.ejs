@@ -51,9 +51,9 @@
 } else { 
     if (locals.linkBack) {
 %>
-    <div>
-        <p><%= errorMsg %></p>
-        <a href="<%= linkBack %>"><%= linkText %></a>    
+    <div class="empty-result">
+        <h2><%= errorMsg %></h2>
+        <a href="<%= linkBack %>" class="add-btn"><%= linkText %></a>    
     </div>
 <% 
     }
