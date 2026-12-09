@@ -1,0 +1,11 @@
+<%- include('../partials/header') %>
+
+<a href="/category">Go back</a>
+
+<p>
+    <%= category.description %>
+</p>
+
+<%- include('../partials/bikesTable', { bikes: locals.bikes }) %>
+
+<%- include('../partials/footer') %>
