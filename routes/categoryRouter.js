@@ -8,5 +8,6 @@ categoryRouter.post('/new', categoryController.categoryNewPost);
 categoryRouter.post('/delete/:id', categoryController.categoryDeletePost);
 categoryRouter.get('/edit/:id', categoryController.categoryEditGet);
 categoryRouter.post('/edit/:id', categoryController.categoryEditPost);
+categoryRouter.get('/:id', categoryController.categoryBikesGet);
 
 module.exports = categoryRouter;
