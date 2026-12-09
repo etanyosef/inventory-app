@@ -12,7 +12,10 @@ function formatToParagraph(text) {
 
 <%- include('./partials/header') %>
 
-<a href="/brand/new">New Brand</a>
+<div class="action-bar">
+    <a href="/">Go back</a>
+    <a href="/brand/new" class="add-btn">Add Brand</a>
+</div>
 
 <% if (locals.errorMsg) { %>
     <div class="error-msg">
