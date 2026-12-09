@@ -1,7 +1,7 @@
 <%- include('./partials/header') %>
 
 <div class="action-bar">
-    <a href="">Go back</a>
+    <a href="/">Go back</a>
     <a href="/category/new" class="add-btn">Add category</a>
 </div>
 
@@ -10,7 +10,7 @@
         <% categories.forEach(cat => { %>
             <div class="card">
                 <span>
-                    <h2><%= cat.name %></h2>
+                    <h2><a href="/category/<%= cat.category_id %>"><%= cat.name %></a></h2>
                     <p><%= cat.description %></p>
                 </span>
                 <div class="card-actions">

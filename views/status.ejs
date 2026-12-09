@@ -1,6 +1,9 @@
 <%- include('./partials/header') %>
 
-<a href="/status/new">Add Status</a>
+<div class="action-bar">
+    <a href="/">Go back</a>
+    <a href="/status/new" class="add-btn">Add Status</a>
+</div>
 
 <% if (statuses.length > 0) { %>
    <div class="card-container">

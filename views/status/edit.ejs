@@ -1,5 +1,7 @@
 <%- include('../partials/header') %>
 
+<a href="/status">Go back</a>
+
 <form action="/status/edit/<%= status.status_id %>" method="post" class="main-form">
     <label>
         <span>Status Name</span>
@@ -7,7 +9,7 @@
         <input type="text" name="status" value="<%= status.name %>" />
     </label>
 
-    <button type="submit">Update</button>
+    <button type="submit" class="add-btn">Update</button>
 </form>
 
 <%- include('../partials/footer') %>
