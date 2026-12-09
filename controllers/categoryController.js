@@ -50,3 +50,28 @@ exports.categoryEditPost = async (req, res) => {
     await db.updateCategory(id, name, description);
     res.redirect('/category');
 }
+
+exports.categoryBikesGet = async (req, res) => {
+    const { id } = req.params;
+
+    // check if category exists
+    const categoryExist = await db.getCategory(id);
+    if (categoryExist.length <= 0) {
+        return res.status(404).render('404', {
+            title: 'Category',
+            errorMsg: 'This category does not exist.',
+            linkText: 'Add Category',
+            linkBack: '/category',
+        });
+    }
+
+    const bikes = await db.getBikesByCategory(id);
+    const category = await db.getCategory(id);
+
+    res.render('category/bikes', {
+        title: `${category[0].name} Bikes`,
+        bikes,
+        category: category[0],
+    })
+
+}
