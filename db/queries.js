@@ -190,6 +190,30 @@ async function updateCategory(id, name, description) {
     await pool.query(SQL, [name, description, id]);
 }
 
+async function getBikesByCategory(id) {
+    const SQL = `
+        SELECT 
+            b.bike_id,
+            b.model_name,
+            b.model_year,
+            b.color,
+            brands.name AS brand,
+            cat.name AS category,
+            status.name AS status
+        FROM bikes AS b
+        JOIN brands
+        ON b.brand_id = brands.brand_id
+        JOIN category AS cat
+        ON b.category_id = cat.category_id
+        JOIN status
+        ON b.status_id = status.status_id
+        WHERE cat.category_id = ($1)
+        ORDER BY model_year DESC
+    `;
+    const { rows } = await pool.query(SQL, [id]);
+    return rows;
+}
+
 async function getAllStatus() {
     const { rows } = await pool.query('SELECT * FROM status');
     return rows;
@@ -237,6 +261,7 @@ module.exports = {
     getCategory,
     deleteCategory,
     updateCategory,
+    getBikesByCategory,
     getAllStatus,
     createNewStatus,
     getStatus,
