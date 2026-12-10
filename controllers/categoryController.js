@@ -23,6 +23,19 @@ exports.categoryNewPost = async (req, res) => {
 
 exports.categoryDeletePost = async (req, res) => {
     const { id } = req.params;
+    const count = await db.countBikesByCategoryId(id);
+
+    console.log(count);
+
+    if (count[0].count > 0) {
+        const categories = await db.getCategories();
+        return res.render('category', {
+            title: 'Categories',
+            errorMsg: 'This category currently has bikes. Please remove the bikes first.',
+            categories,
+        });
+    }
+
     await db.deleteCategory(id);
     res.redirect('/category');
 }
