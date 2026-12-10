@@ -159,6 +159,12 @@ async function deleteBrand(id) {
     await pool.query('DELETE FROM brands where brand_id = ($1)', [id]);
 }
 
+async function countBikesByCategoryId(id) {
+    const SQL = `SELECT COUNT(bikes.bike_id) FROM bikes WHERE bikes.category_id = ($1)`;
+    const { rows } = await pool.query(SQL, [id]);
+    return rows;
+}
+
 async function getCategories() {
     const { rows } = await pool.query('SELECT * FROM category ORDER BY category_id ASC');
     return rows;
@@ -256,6 +262,7 @@ module.exports = {
     createNewBrand,
     updateBrand,
     deleteBrand,
+    countBikesByCategoryId,
     getCategories,
     createNewCategory,
     getCategory,
