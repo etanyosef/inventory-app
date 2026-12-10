@@ -85,6 +85,15 @@ exports.statusEditPost = [
 
 exports.statusDeletePost = async (req, res) => {
     const { id } = req.params;
+    const count = await db.countBikesByStatusId(id);
+
+    if (count[0].count > 0) {
+        const status = await db.getAllStatus();
+        return res.render('status', {
+            title: 'Status',
+            errorMsg: 'Please remove all bikes from this status before performing this action'
+        })
+    }
     await db.deleteStatus(id);
     res.redirect('/status');
 }
